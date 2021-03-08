@@ -82,7 +82,7 @@ _+keyboard_press(self, key) _
 
  
 
-**class Network **
+**class Network**
 
  
 
@@ -120,7 +120,7 @@ _+listen(self) _
 
  
 
-**class Screen **
+**class Screen**
 
  
 
@@ -148,7 +148,7 @@ _+keyboard_event(self, key) [abstract] _
 
  
 
-**class Map: Screen **
+**class Map: Screen**
 
 хранит список всех объектов на карте. 
 
@@ -226,7 +226,7 @@ _+get_nearest(self, x, y) _
 
  
 
-**class Player **
+**class Player**
 
  
 
@@ -290,7 +290,7 @@ _+select_another_squad(self) _
 
 -------------------------------------- 
 
-**class Squad **
+**class Squad**
 
  
 
@@ -352,7 +352,7 @@ _+die(self) _
 
 ------------------------------------------- 
 
-**class Soldier **
+**class Soldier**
 
  
 
@@ -382,7 +382,7 @@ _+die(self) _
 --------------------------------------
  
 
-**Class Base **
+**Class Base**
 
  
 
@@ -418,7 +418,7 @@ _+become_owned(self, player)_
 
  
 
-**Class BaseMenu: Screen **
+**Class BaseMenu: Screen**
 
  
 
