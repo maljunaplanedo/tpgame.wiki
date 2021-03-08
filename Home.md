@@ -10,7 +10,7 @@
 
  
 
-**class Game **
+**class Game**
 
 _-self.network: Network _
 
