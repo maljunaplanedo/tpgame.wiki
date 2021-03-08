@@ -10,21 +10,21 @@
 
  
 
-class Game 
+**class Game **
 
--self.network: Network 
+_-self.network: Network _
 
--self.window: Window 
+_-self.window: Window _
 
--self.map: Map 
+_-self.map: Map _
 
--self.protagonist: Player 
+_-self.protagonist: Player _
 
--self.antagonist: Player 
+_-self.antagonist: Player _
 
  
 
-+__init__(self) 
+_+__init__(self) _
 
 Первичная инициализация приложения. Создаёт объекты self.map, self.window, self.network отвечающие за карту, окно и сеть соответственно. Создаёт self.protagonist и self.antagonist. 
 
@@ -36,43 +36,43 @@ class Game
 
  
 
-class Graphics – depends on the library 
+**class Graphics** – depends on the library 
+
+ 
+-----------------------------------------
+ 
+
+**class Window **
 
  
 
- 
+_-self.game: Game _
 
-class Window 
+_-self.graphics: Graphics _
 
- 
-
--self.game: Game 
-
--self.graphics: Graphics 
-
--self.screen: Screen 
+_-self.screen: Screen _
 
  
 
-+__init__(self, game) 
+_+__init__(self, game) _
 
 Выполняет инициализацию графической библиотеки, запуск основного цикла окна. 
 
  
 
-+set_current_screen(self, new_screen) 
+_+set_current_screen(self, new_screen) _
 
 Заменяет текущий экран (он получает сообщения и его отрисовывает окно) на переданного в качестве аргумента. 
 
  
 
-+draw(self) 
+_+draw(self) _
 
 Функция рисования, которая знает, что и как рисовать. В зависимости от типа текущего экрана, рисует его необходимым образом. 
 
  
 
-+keyboard_press(self, key) 
+_+keyboard_press(self, key) _
 
 Отправляет инфо о нажатии экрану. 
 
@@ -82,31 +82,31 @@ class Window
 
  
 
-class Network 
+**class Network **
 
  
 
--self.game: Game 
+_-self.game: Game _
 
--self.subscriber: Map 
+_-self.subscriber: Map _
 
--self.socket: socket.socket 
+_-self.socket: socket.socket _
 
  
 
-+__init__ (self, game, subscriber) 
+_+__init__ (self, game, subscriber) _
 
   Создаёт сокет необходимым образом. В отдельном потоке запускает listen для прослушивания сокета, ставит self.needs_to_listen = True. В качестве параметра конструктора передается subscriber. 
 
  
 
-+send(self, message) 
+_+send(self, message) _
 
 Отправляет переданное сообщение через сокет. 
 
  
 
-+listen(self) 
+_+listen(self) _
 
 Цикл прослушивания сокета. Если принимает сообщение, отправляет его subscriber. 
 
@@ -120,25 +120,25 @@ class Network
 
  
 
-class Screen 
+**class Screen **
 
  
 
--self.game: Game 
+_-self.game: Game _
 
  
 
-+__init__(self, game) 
+_+__init__(self, game) _
 
  
 
-+open_(self) 
+_+open_(self) _
 
 Экран становится открытым в Window Window. 
 
  
 
-+keyboard_event(self, key) [abstract] 
+_+keyboard_event(self, key) [abstract] _
 
  
 
@@ -148,27 +148,27 @@ class Screen
 
  
 
-class Map: Screen 
+**class Map: Screen **
 
 хранит список всех объектов на карте. 
 
  
 
--self.game: Game 
+_-self.game: Game _
 
--self.bases: [Base] 
+_-self.bases: [Base] _
 
--self.squads: [Squad] 
+_-self.squads: [Squad] _
 
--self.turn: bool 
+_-self.turn: bool _
 
--self.moves_left: int 
-
- 
+_-self.moves_left: int _
 
  
 
-+__init__(self, game) 
+ 
+
+_+__init__(self, game) _
 
  
 
@@ -184,25 +184,25 @@ GuestMap:
 
  
 
-+get_state(self) 
+_+get_state(self) _
 
 Возвращает словарь, где хранится вся информация о карте. 
 
  
 
-+set_state(self, state) 
+_+set_state(self, state) _
 
 По словарю, приводит карту в соответствие с переданными данными. 
 
  
 
-+send_state(self) 
+_+send_state(self) _
 
 Отправялет текущее состояние в сокет 
 
  
 
-+keyboard_event(self, key) 
+_+keyboard_event(self, key) _
 
 Смотрит - если сейчас ход протагониста - отдает ему соответствующие команды. Затем отсылает свое состояние в сокет. 
 
@@ -210,13 +210,13 @@ GuestMap:
 
  
 
-+network_event(self, message) 
+_+network_event(self, message) _
 
 Проводит на карте переданные с компьютера оппонента изменения 
 
  
 
-+get_nearest(self, x, y) 
+_+get_nearest(self, x, y) _
 
 Находит близкие к данным координатам объекты на карте 
 
@@ -226,53 +226,53 @@ GuestMap:
 
  
 
-class Player 
+**class Player **
 
  
 
--self.squads: [Squad]  
+_-self.squads: [Squad]  _
 
--self.game: Game 
+_-self.game: Game _
 
--selected_squad: int 
-
- 
-
-+__init__(self, game) 
+_-selected_squad: int _
 
  
 
+_+__init__(self, game) _
+
  
 
-+add_squad(self, Squad) 
+ 
+
+_+add_squad(self, Squad)_ 
 
 Добавляет переданный отряд в список отрядов игрока. 
 
  
 
-+remove_squad(self, index) 
+_+remove_squad(self, index) _
 
  
 
-+select_squad(self, index) 
+_+select_squad(self, index) _
 
 Делает переданный отряд выбранным 
 
  
 
-+move(self, dx, dy) 
+_+move(self, dx, dy) _
 
 Пытается переместить выбранный отряд 
 
  
 
-+interact(self) 
+_+interact(self) _
 
 Ближайший отряд заимодействует с ближайшим объектом на карте. 
 
  
 
-+select_another_squad(self) 
+_+select_another_squad(self) _
 
 Выбирает другой отряд из списка отрядов. 
 
@@ -290,51 +290,51 @@ class Player
 
 -------------------------------------- 
 
-class Squad 
+**class Squad **
 
  
 
--self.x: int 
+_-self.x: int _
 
--self.y: int 
+_-self.y: int _
 
--self.master: Player 
+_-self.master: Player _
 
--self.soldiers = [] 
-
- 
-
-+__init__(self, master) 
+_-self.soldiers = [] _
 
  
 
-+move(self, dx, dy) 
+_+__init__(self, master) _
+
+ 
+
+_+move(self, dx, dy) _
 
 Перемещает координаты 
 
  
 
-+fight(self, other) 
+_+fight(self, other) _
 
 Логика сражения отрядов. Кто то помирает. 
 
  
 
-+invade_base(self, base) 
+_+invade_base(self, base) _
 
 Логика захвата базы. 
 
  
 
-+add_soldier(self, soldier) 
+_+add_soldier(self, soldier) _
 
  
 
-+remove_soldier(self, index) 
+_+remove_soldier(self, index) _
 
  
 
-+die(self) 
+_+die(self) _
 
 Смерть и удаление себя из списка родителя. 
 
@@ -352,29 +352,29 @@ class Squad
 
 ------------------------------------------- 
 
-class Soldier 
+**class Soldier **
 
  
 
--self.squad: Squad 
+_-self.squad: Squad _
 
--self.armor: int 
+_-self.armor: int_ 
 
--self.attack: int 
+_-self.attack: int _
 
--self.hp: int 
-
- 
-
-+__init__(self, squad) 
+_-self.hp: int _
 
  
 
-+do_damage(self, damage) 
+_+__init__(self, squad) _
 
  
 
-+die(self) 
+_+do_damage(self, damage) _
+
+ 
+
+_+die(self) _
 
  
 
@@ -382,33 +382,33 @@ class Soldier
 --------------------------------------
  
 
-Class Base 
+**Class Base **
 
  
 
--self.garisson: Squad 
+_-self.garisson: Squad _
 
--self.shop_soldiers = [(price, Soldier)] 
+_-self.shop_soldiers = [(price, Soldier)] _
 
--self.master: Player 
+_-self.master: Player _
 
--self.game: Game 
+_-self.game: Game _
 
--self.x :int 
+_-self.x :int _
 
--self.y :int 
-
- 
-
-+__init__(self, game) 
+_-self.y :int _
 
  
 
-+open_base_menu(self) 
+_+__init__(self, game) _
 
  
 
-+become_owned(self, player) 
+_+open_base_menu(self) _
+
+ 
+
+_+become_owned(self, player)_ 
 
  
 
@@ -418,22 +418,22 @@ Class Base
 
  
 
-Class BaseMenu: Screen 
+**Class BaseMenu: Screen **
 
  
 
--self.selected_column: int 
+_-self.selected_column: int _
 
--self.selected_row: int 
+_-self.selected_row: int _
 
--self.base: Base 
-
- 
-
-+__init__(self, game, base) 
+_-self.base: Base _
 
  
 
-+keyboard_press(self, game) 
+_+__init__(self, game, base) _
+
+ 
+
+_+keyboard_press(self, game) _
 
 Логика перемещения по меню и покупок 
