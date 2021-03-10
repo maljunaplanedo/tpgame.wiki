@@ -28,6 +28,8 @@ _+__init__(self)_
 
 Первичная инициализация приложения. Создаёт объекты self.map, self.window, self.network отвечающие за карту, окно и сеть соответственно. Создаёт self.protagonist и self.antagonist. 
 
+_run(self)_
+Основной цикл. Сначала выполняет все события ввода-вывода, затем события сети.
  
 
  
@@ -56,7 +58,7 @@ _-self.screen: Screen_
 
 _+__init__(self, game)_
 
-Выполняет инициализацию графической библиотеки, запуск основного цикла окна. 
+Выполняет инициализацию графической библиотеки.
 
  
 
@@ -96,7 +98,7 @@ _-self.socket: socket.socket_
 
 _+__init__ (self, game, subscriber)_
 
-  Создаёт сокет необходимым образом. В отдельном потоке запускает listen для прослушивания сокета, ставит self.needs_to_listen = True. В качестве параметра конструктора передается subscriber. 
+  Создаёт сокет необходимым образом.
 
  
 
@@ -105,11 +107,8 @@ _+send(self, message)_
 Отправляет переданное сообщение через сокет. 
 
  
-
-_+listen(self)_
-
-Цикл прослушивания сокета. Если принимает сообщение, отправляет его subscriber. 
-
+_+message_receive_iter(self_+)
+Проводит итерацию приема части сообщения. Если сообщение принято полностью, отправляет его subscriber.
  
 
  
@@ -134,7 +133,7 @@ _+__init__(self, game)_
 
 _+open_(self)_
 
-Экран становится открытым в Window Window. 
+Экран становится открытым в Window.
 
  
 
@@ -148,7 +147,7 @@ _+keyboard_event(self, key) [abstract]_
 
  
 
-**class Map: Screen**
+**class Map**
 
 хранит список всех объектов на карте. 
 
@@ -170,9 +169,6 @@ _-self.moves_left: int_
 
 _+__init__(self, game)_
 
- 
-
-Вызывает self.open_() 
 
 HostMap: 
 
@@ -214,11 +210,6 @@ _+network_event(self, message)_
 
 Проводит на карте переданные с компьютера оппонента изменения 
 
- 
-
-_+get_nearest(self, x, y)_
-
-Находит близкие к данным координатам объекты на карте 
 
  
 
@@ -416,6 +407,13 @@ _+become_owned(self, player)_
 
 -------------------------------------------
 
+
+**Class MapMenu: Screen**
+
+_-self.game: Game_
+_-self.map: Map_
+
+_+self.keyboard_press(self, key)_
  
 
 **Class BaseMenu: Screen**
@@ -434,6 +432,6 @@ _+__init__(self, game, base)_
 
  
 
-_+keyboard_press(self, game)_
+_+keyboard_press(self, key)_
 
 Логика перемещения по меню и покупок 
